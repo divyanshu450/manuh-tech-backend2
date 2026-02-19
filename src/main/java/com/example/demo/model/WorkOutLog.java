@@ -1,6 +1,7 @@
 package com.example.demo.model;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
@@ -26,6 +27,7 @@ public class WorkOutLog {
     @NotBlank
     private String exerciseName;
     @Positive
+    @Column(name = "`sets`")
     private int sets;
     @Positive
     private int reps;
@@ -36,5 +38,6 @@ public class WorkOutLog {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "member_id", nullable = false)
+    @JsonBackReference
     private Member member;
 }
